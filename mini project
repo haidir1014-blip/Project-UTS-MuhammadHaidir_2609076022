@@ -1,1 +1,175 @@
 
+import java.util.Scanner;
+import java.security.SecureRandom;
+
+public class SistemPerencanaanPassword {
+
+    static Scanner input = new Scanner(System.in);
+    static SecureRandom random = new SecureRandom();
+
+    static final String HURUF_BESAR = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    static final String HURUF_KECIL = "abcdefghijklmnopqrstuvwxyz";
+    static final String ANGKA = "0123456789";
+    static final String SIMBOL = "!@#$%^&*";
+
+    public static void main(String[] args) {
+
+        int menu;
+
+        do {
+            System.out.println("\n======================================");
+            System.out.println("       SISTEM PERENCANAAN PASSWORD");
+            System.out.println("======================================");
+            System.out.println("1. Periksa Kekuatan Password");
+            System.out.println("2. Buat Password Acak");
+            System.out.println("3. Informasi Program");
+            System.out.println("4. Keluar");
+            System.out.println("======================================");
+            System.out.print("Pilih Menu: ");
+
+            menu = input.nextInt();
+            input.nextLine();
+
+            switch (menu) {
+
+                case 1:
+                    periksaPassword();
+                    break;
+
+                case 2:
+                    buatPassword();
+                    break;
+
+                case 3:
+                    informasiProgram();
+                    break;
+
+                case 4:
+                    System.out.println("\nTerima kasih telah menggunakan program!");
+                    break;
+
+                default:
+                    System.out.println("\nPilihan menu tidak valid!");
+            }
+
+        } while (menu != 4);
+
+        input.close();
+    }
+
+    static void periksaPassword() {
+
+        System.out.println("\n========== PEMERIKSAAN PASSWORD ==========");
+        System.out.print("Masukkan Password: ");
+
+        String password = input.nextLine();
+
+        int skor = 0;
+
+        if (password.length() >= 8) {
+            skor++;
+        }
+
+        if (password.matches(".*[A-Z].*")) {
+            skor++;
+        }
+
+        if (password.matches(".*[a-z].*")) {
+            skor++;
+        }
+
+        if (password.matches(".*[0-9].*")) {
+            skor++;
+        }
+
+        if (password.matches(".*[^a-zA-Z0-9].*")) {
+            skor++;
+        }
+
+        String kategori;
+
+        if (skor <= 2) {
+            kategori = "Lemah";
+        } else if (skor <= 4) {
+            kategori = "Sedang";
+        } else {
+            kategori = "Kuat";
+        }
+
+        System.out.println("\n========== HASIL PEMERIKSAAN ==========");
+        System.out.println("Panjang Password : " + password.length());
+        System.out.println("Skor Password    : " + skor + "/5");
+        System.out.println("Kategori         : " + kategori);
+
+        if (kategori.equals("Lemah")) {
+            System.out.println("Saran: Tambahkan panjang dan variasi karakter.");
+        } else if (kategori.equals("Sedang")) {
+            System.out.println("Saran: Lengkapi variasi karakter password.");
+        } else {
+            System.out.println("Password memenuhi seluruh kriteria pemeriksaan.");
+        }
+
+        System.out.println("=======================================");
+    }
+
+    static void buatPassword() {
+
+        System.out.println("\n========== PEMBUATAN PASSWORD ==========");
+        System.out.print("Masukkan panjang password (minimal 12): ");
+
+        int panjang = input.nextInt();
+        input.nextLine();
+
+        if (panjang < 12 || panjang > 64) {
+            System.out.println("Panjang password harus 12-64 karakter!");
+            return;
+        }
+
+        String karakter = HURUF_BESAR + HURUF_KECIL
+                + ANGKA + SIMBOL;
+
+        StringBuilder password = new StringBuilder();
+
+        password.append(HURUF_BESAR.charAt(random.nextInt(HURUF_BESAR.length())));
+        password.append(HURUF_KECIL.charAt(random.nextInt(HURUF_KECIL.length())));
+        password.append(ANGKA.charAt(random.nextInt(ANGKA.length())));
+        password.append(SIMBOL.charAt(random.nextInt(SIMBOL.length())));
+
+        while (password.length() < panjang) {
+            password.append(karakter.charAt(random.nextInt(karakter.length())));
+        }
+
+        for (int i = password.length() - 1; i > 0; i--) {
+            int j = random.nextInt(i + 1);
+
+            char sementara = password.charAt(i);
+            password.setCharAt(i, password.charAt(j));
+            password.setCharAt(j, sementara);
+        }
+
+        System.out.println("\nPassword berhasil dibuat.");
+        System.out.println("Password: " + password);
+        System.out.println("=======================================");
+    }
+
+    static void informasiProgram() {
+
+        System.out.println("\n========== INFORMASI PROGRAM ==========");
+        System.out.println("Nama Program : Sistem Perencanaan Password");
+        System.out.println("Bahasa       : Java");
+        System.out.println("---------------------------------------");
+        System.out.println("Kriteria Password:");
+        System.out.println("1. Minimal 8 karakter");
+        System.out.println("2. Mengandung huruf besar");
+        System.out.println("3. Mengandung huruf kecil");
+        System.out.println("4. Mengandung angka");
+        System.out.println("5. Mengandung simbol");
+        System.out.println("---------------------------------------");
+        System.out.println("Kategori Kekuatan:");
+        System.out.println("0-2 kriteria : Lemah");
+        System.out.println("3-4 kriteria : Sedang");
+        System.out.println("5 kriteria   : Kuat");
+        System.out.println("=======================================");
+    }
+}
+
